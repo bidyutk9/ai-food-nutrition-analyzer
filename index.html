@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#173e32">
+  <meta name="description" content="AI-powered food recognition and nutrition tracking application by BIDYUTSCREATIONS.">
+
+  <title>NutriScan AI | BIDYUTSCREATIONS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Assamese:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-icon">🥗</div>
+        <div>
+          <h2>NutriScan AI</h2>
+          <span>BIDYUTSCREATIONS</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span>
+          <span data-i18n="dashboard">Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-page="scanner">
+          <span>📷</span>
+          <span data-i18n="scan">Scan Meal</span>
+        </button>
+
+        <button class="nav-item" data-page="meals">
+          <span>🍽️</span>
+          <span data-i18n="meals">My Meals</span>
+        </button>
+
+        <button class="nav-item" data-page="reports">
+          <span>📊</span>
+          <span data-i18n="reports">Nutrition Reports</span>
+        </button>
+
+        <button class="nav-item" data-page="goals">
+          <span>🎯</span>
+          <span data-i18n="goals">My Goals</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-page="settings">
+          <span>⚙️</span>
+          <span data-i18n="settings">Settings</span>
+        </button>
+
+        <div class="creator-credit">
+          <strong>BIDYUTSCREATIONS</strong>
+          <span>Create • Inspire • Grow</span>
+        </div>
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+      <header class="topbar">
+
+        <button class="mobile-menu" id="menuToggle">
+          ☰
+        </button>
+
+        <div class="page-heading">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p data-i18n="welcome">Welcome to your nutrition dashboard.</p>
+        </div>
+
+        <div class="topbar-actions">
+
+          <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="as">অসমীয়া</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <div class="profile-avatar">U</div>
+
+        </div>
+
+      </header>
+
+
+      <!-- DASHBOARD PAGE -->
+
+      <section class="page active" id="dashboard">
+
+        <div class="welcome-banner">
+
+          <div>
+            <span class="eyebrow" data-i18n="dailyOverview">
+              YOUR DAILY OVERVIEW
+            </span>
+
+            <h2 data-i18n="eatSmart">
+              Eat smart. Live better.
+            </h2>
+
+            <p data-i18n="trackNutrition">
+              Track your meals and understand your nutrition.
+            </p>
+          </div>
+
+          <div class="banner-icon">🥑</div>
+
+        </div>
+
+
+        <!-- CALORIE CARDS -->
+
+        <div class="stats-grid">
+
+          <article class="stat-card calorie-card">
+            <div class="stat-icon">🔥</div>
+            <span data-i18n="caloriesConsumed">Calories Consumed</span>
+            <h2 id="totalCalories">0</h2>
+            <small>kcal</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <span data-i18n="dailyGoal">Daily Goal</span>
+            <h2 id="calorieGoal">2000</h2>
+            <small>kcal</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <span data-i18n="remaining">Remaining</span>
+            <h2 id="remainingCalories">2000</h2>
+            <small>kcal</small>
+          </article>
+
+        </div>
+
+
+        <!-- NUTRITION SECTION -->
+
+        <div class="content-grid">
+
+          <section class="panel">
+
+            <div class="section-header">
+              <div>
+                <h3 data-i18n="macros">Macronutrients</h3>
+                <p data-i18n="macroDescription">
+                  Your daily nutritional progress
+                </p>
+              </div>
+            </div>
+
+            <div id="macroProgress"></div>
+
+          </section>
+
+
+          <section class="panel">
+
+            <div class="section-header">
+              <div>
+                <h3 data-i18n="nutritionSummary">
+                  Nutrition Summary
+                </h3>
+                <p data-i18n="dailyBreakdown">
+                  Daily nutrient breakdown
+                </p>
+              </div>
+            </div>
+
+            <canvas id="nutritionChart"></canvas>
+
+          </section>
+
+        </div>
+
+
+        <!-- SCAN SECTION -->
+
+        <section class="scan-banner">
+
+          <div class="scan-text">
+            <span class="eyebrow" data-i18n="aiPowered">
+              AI POWERED FOOD ANALYSIS
+            </span>
+
+            <h2 data-i18n="scanYourMeal">
+              Scan Your Meal
+            </h2>
+
+            <p data-i18n="scanDescription">
+              Take a photograph of your food and discover
+              its estimated nutritional values.
+            </p>
+
+            <button class="primary-button"
+              data-page-link="scanner"
+              data-i18n="startScanning">
+              📷 Start Scanning
+            </button>
+
+          </div>
+
+          <div class="scan-illustration">🍱</div>
+
+        </section>
+
+
+        <!-- MEAL HISTORY -->
+
+        <section class="panel meal-panel">
+
+          <div class="section-header">
+            <div>
+              <h3 data-i18n="todaysMeals">Today's Meals</h3>
+              <p data-i18n="recentMeals">
+                Your recently recorded meals
+              </p>
+            </div>
+
+            <button class="text-button"
+              data-page-link="meals"
+              data-i18n="viewAll">
+              View All
+            </button>
+          </div>
+
+          <div id="recentMeals">
+            <div class="empty-state">
+              <span>🍽️</span>
+              <p data-i18n="noMeals">
+                No meals recorded yet.
+              </p>
+            </div>
+          </div>
+
+        </section>
+
+      </section>
+
+
+      <!-- SCANNER PAGE -->
+
+      <section class="page" id="scanner">
+
+        <div class="panel">
+
+          <div class="section-header">
+            <div>
+              <h3 data-i18n="uploadMeal">Upload Your Meal</h3>
+              <p data-i18n="uploadDescription">
+                Take a photograph or choose an image.
+              </p>
+            </div>
+          </div>
+
+          <div class="upload-area" id="uploadArea">
+
+            <div id="uploadPlaceholder">
+              <div class="upload-icon">📸</div>
+              <h3 data-i18n="dropImage">
+                Upload your food photograph
+              </h3>
+              <p data-i18n="supportedFormats">
+                JPG, PNG or WEBP
+              </p>
+            </div>
+
+            <img id="imagePreview"
+              alt="Selected meal preview"
+              hidden>
+
+            <input type="file"
+              id="mealImage"
+              accept="image/*"
+              hidden>
+
+            <div class="upload-actions">
+
+              <button class="primary-button"
+                id="uploadButton"
+                data-i18n="chooseImage">
+                Choose Image
+              </button>
+
+              <button class="secondary-button"
+                id="cameraButton"
+                data-i18n="takePhoto">
+                Open Camera
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="analysisStatus" aria-live="polite"></div>
+
+          <button class="primary-button full-button"
+            id="analyzeButton"
+            disabled
+            data-i18n="analyzeMeal">
+            ✨ Analyse My Meal
+          </button>
+
+          <p class="disclaimer" data-i18n="estimateDisclaimer">
+            Nutrition results are estimates and may vary
+            according to ingredients and portion sizes.
+          </p>
+
+        </div>
+
+
+        <!-- AI RESULTS -->
+
+        <section class="panel results-panel" id="analysisResults" hidden>
+
+          <h3 data-i18n="analysisResults">Analysis Results</h3>
+
+          <div id="detectedFoods"></div>
+
+          <button class="primary-button full-button"
+            id="saveMealButton"
+            data-i18n="saveMeal">
+            Save Meal
+          </button>
+
+        </section>
+
+      </section>
+
+
+      <!-- MEALS PAGE -->
+
+      <section class="page" id="meals">
+
+        <section class="panel">
+
+          <div class="section-header">
+            <div>
+              <h3 data-i18n="mealHistory">Meal History</h3>
+              <p data-i18n="allMeals">
+                Your saved food records
+              </p>
+            </div>
+          </div>
+
+          <div class="filter-row">
+
+            <select id="mealTypeFilter">
+              <option value="all">All Meals</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+
+            <input type="date" id="mealDateFilter">
+
+          </div>
+
+          <div id="mealHistoryList"></div>
+
+        </section>
+
+      </section>
+
+
+      <!-- REPORTS PAGE -->
+
+      <section class="page" id="reports">
+
+        <section class="panel">
+
+          <h3 data-i18n="nutritionReports">
+            Nutrition Reports
+          </h3>
+
+          <p data-i18n="reportsDescription">
+            Review your nutritional progress.
+          </p>
+
+          <canvas id="weeklyChart"></canvas>
+
+          <button class="secondary-button"
+            id="exportReport"
+            data-i18n="exportCSV">
+            Export CSV Report
+          </button>
+
+        </section>
+
+      </section>
+
+
+      <!-- GOALS PAGE -->
+
+      <section class="page" id="goals">
+
+        <section class="panel">
+
+          <h3 data-i18n="nutritionGoals">
+            Nutrition Goals
+          </h3>
+
+          <p data-i18n="goalsDescription">
+            Set your daily nutritional targets.
+          </p>
+
+          <form id="goalsForm" class="goals-form">
+
+            <label>
+              <span data-i18n="calorieTarget">Calories (kcal)</span>
+              <input type="number"
+                id="goalCalories"
+                min="1"
+                max="10000"
+                required>
+            </label>
+
+            <label>
+              <span data-i18n="proteinTarget">Protein (g)</span>
+              <input type="number"
+                id="goalProtein"
+                min="0"
+                max="1000"
+                required>
+            </label>
+
+            <label>
+              <span data-i18n="carbTarget">Carbohydrates (g)</span>
+              <input type="number"
+                id="goalCarbs"
+                min="0"
+                max="2000"
+                required>
+            </label>
+
+            <label>
+              <span data-i18n="fatTarget">Fat (g)</span>
+              <input type="number"
+                id="goalFat"
+                min="0"
+                max="1000"
+                required>
+            </label>
+
+            <button type="submit"
+              class="primary-button"
+              data-i18n="saveGoals">
+              Save Goals
+            </button>
+
+          </form>
+
+        </section>
+
+      </section>
+
+
+      <!-- SETTINGS PAGE -->
+
+      <section class="page" id="settings">
+
+        <section class="panel">
+
+          <h3 data-i18n="settings">Settings</h3>
+
+          <label class="settings-label"
+            data-i18n="language">
+            Application Language
+          </label>
+
+          <select id="settingsLanguage">
+            <option value="en">English</option>
+            <option value="as">অসমীয়া</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+
+          <p class="settings-note"
+            data-i18n="privacyNote">
+            Your initial meal records are stored in
+            your browser.
+          </p>
+
+        </section>
+
+      </section>
+
+
+      <footer class="footer">
+        <strong>BIDYUTSCREATIONS</strong>
+        <span>Create • Inspire • Grow</span>
+        <p>© 2026 BIDYUTSCREATIONS. All rights reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <script src="js/translations.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/nutrition.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/food-analyzer.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/history.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
