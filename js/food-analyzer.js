@@ -13,7 +13,7 @@
   https://nutriscan-api.YOUR-SUBDOMAIN.workers.dev
 */
 
-const FOOD_ANALYZER_API_URL = "YOUR_CLOUDFLARE_WORKER_URL";
+const FOOD_ANALYZER_API_URL = "https://nutriscan-api.your-subdomain.workers.dev";
 
 
 /* ---------------------------------------------------------
