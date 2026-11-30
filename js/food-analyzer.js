@@ -273,11 +273,15 @@ async function analyzeFoodImage() {
 
         const result = await response.json();
 
-        if (!response.ok) {
+if (!response.ok) {
+    console.error("Food analysis error:", result);
 
-            throw new Error(
-                result.error || "Food analysis request failed."
-            );
+    throw new Error(
+        result.details ||
+        result.error ||
+        "Food analysis failed."
+    );
+}
 
         }
 
